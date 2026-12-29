@@ -85,8 +85,10 @@ impl MarkdownTransform {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            // The id of the plugin belongs to the backend entity: the host
+            // compares that one with `plugin.yaml` when it loads the package.
             manifest: firstparty_manifest! {
-                id: "dev.mcpg.backend.markdown",
+                id: "dev.mcpg.transform.markdown",
                 name: "Markdown Conversion",
                 class: Transform,
             },
@@ -302,7 +304,7 @@ mod tests {
     fn transform_with(profiles: &[(&str, Value)]) -> MarkdownTransform {
         let t = MarkdownTransform {
             manifest: firstparty_manifest! {
-                id: "dev.mcpg.backend.markdown",
+                id: "dev.mcpg.transform.markdown",
                 name: "Markdown Conversion",
                 class: Transform,
             },
