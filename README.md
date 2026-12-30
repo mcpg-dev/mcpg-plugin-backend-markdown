@@ -142,7 +142,8 @@ Templates see a simplified projection: `block.text` is a string,
 a template that only wants to add a header need not reimplement the renderer,
 and `gfm_table(t)` renders one table the built-in way. Block overrides are
 applied *before* `body` is built, so setting both works. Templates compile at
-boot; a template that will not parse is a startup error.
+boot; a template that will not parse is a startup error. An error while a
+template renders has its kind and the line, and does not quote the template.
 
 ### LLM enrichment
 
